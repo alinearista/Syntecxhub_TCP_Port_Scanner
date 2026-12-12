@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated scanner logs
+*.log
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
