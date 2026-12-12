@@ -1,6 +1,7 @@
 
 import argparse
 import socket
+from concurrent.futures import ThreadPoolExecutor
 
 
 def scan_port(host, port):
@@ -19,9 +20,9 @@ def scan_range(host, start_port, end_port):
     print(f"Port range: {start_port}-{end_port}")
     print("-" * 40)
 
-    for port in range(start_port, end_port + 1):
-        scan_port(host, port)
-
+    with ThreadPoolExecutor(max_workers=20) as executor:
+        for port in range(start_port, end_port + 1):
+            executor.submit(scan_port, host, port)
 
 
 if __name__ == "__main__":
