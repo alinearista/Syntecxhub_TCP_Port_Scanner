@@ -1,4 +1,5 @@
 
+import argparse
 import socket
 
 
@@ -22,9 +23,35 @@ def scan_range(host, start_port, end_port):
         scan_port(host, port)
 
 
-if __name__ == "__main__":
-    host = "127.0.0.1"
-    start_port = 7998
-    end_port = 8002
 
-    scan_range(host, start_port, end_port)
+if __name__ == "__main__":
+
+    parser = argparse.ArgumentParser(
+        description="TCP Port Scanner"
+    )
+
+    parser.add_argument(
+        "host",
+        help="Target IP address or hostname"
+    )
+
+    parser.add_argument(
+        "-s", "--start",
+        type=int,
+        default=1,
+        help="Starting port"
+    )
+
+    parser.add_argument(
+        "-e", "--end",
+        type=int,
+        default=1024,
+        help="Ending port"
+    )
+
+    args = parser.parse_args()
+
+    if not 1 <= args.start <= args.end <= 65535:
+        parser.error("Invalid port range.")
+
+    scan_range(args.host, args.start, args.end)
